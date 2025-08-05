@@ -1,0 +1,120 @@
+
+<div class="dashboard-container">
+    <main class="main-content p-4">
+        <!-- Header Section -->
+        <header class="content-header mb-4">
+            <div class="breadcrumb">
+                <i class="bi bi-house me-2"></i>
+                <span>Dashboard Overview</span>
+            </div>
+        </header>
+
+        <!-- Statistics Cards Section -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="card bg-primary text-white h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Total Tickets</h5>
+                        <h2 class="display-4">{{statistics.totalTickets}}</h2>
+                        <p class="card-text"><i class="bi bi-ticket-detailed me-2"></i>Overall tickets</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-warning text-white h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Open Issues</h5>
+                        <h2 class="display-4">{{statistics.openIssues}}</h2>
+                        <p class="card-text"><i class="bi bi-exclamation-circle me-2"></i>Needs attention</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-success text-white h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Resolved</h5>
+                        <h2 class="display-4">{{statistics.resolvedIssues}}</h2>
+                        <p class="card-text"><i class="bi bi-check-circle me-2"></i>Completed issues</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-info text-white h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">In Progress</h5>
+                        <h2 class="display-4">{{statistics.inProgress}}</h2>
+                        <p class="card-text"><i class="bi bi-gear me-2"></i>Active tasks</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Issues by Priority</h5>
+                        <canvas id="priorityChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Issues Trend</h5>
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activities Section -->
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Recent Activities</h5>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Status</th>
+                                <th>Priority</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let activity of recentActivities">
+                                <td><span class="badge bg-secondary">{{activity.id}}</span></td>
+                                <td>{{activity.title}}</td>
+                                <td>
+                                    <span class="badge" 
+                                          [ngClass]="{
+                                            'bg-success': activity.status === 'Resolved',
+                                            'bg-warning': activity.status === 'In Progress',
+                                            'bg-danger': activity.status === 'Open'
+                                          }">
+                                        {{activity.status}}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="badge" 
+                                          [ngClass]="{
+                                            'bg-danger': activity.priority === 'High' || activity.priority === 'Critical',
+                                            'bg-warning': activity.priority === 'Medium',
+                                            'bg-info': activity.priority === 'Low'
+                                          }">
+                                        {{activity.priority}}
+                                    </span>
+                                </td>
+                                <td>{{activity.date}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+

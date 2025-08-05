@@ -1,0 +1,118 @@
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f8f9fa;
+
+    .main-content {
+        flex: 1;
+        margin-left: 60px;
+        padding: 2rem;
+        overflow-y: auto;
+    }
+}
+
+.content-header {
+    margin-bottom: 2rem;
+    
+    .breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 1.25rem;
+        color: #6c757d;
+    }
+}
+
+.card {
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    border: none;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+    }
+
+    .card-body {
+        padding: 1.5rem;
+    }
+
+    .card-title {
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #495057;
+    }
+
+    .display-4 {
+        font-size: 2.5rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+}
+
+// Statistics Cards Custom Colors
+.bg-primary {
+    background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+}
+
+.bg-success {
+    background: linear-gradient(135deg, #1cc88a 0%, #13855c 100%);
+}
+
+.bg-warning {
+    background: linear-gradient(135deg, #f6c23e 0%, #dda20a 100%);
+}
+
+.bg-info {
+    background: linear-gradient(135deg, #36b9cc 0%, #258391 100%);
+}
+
+.table {
+    margin-bottom: 0;
+    
+    th {
+        font-weight: 600;
+        color: #495057;
+        background-color: #f8f9fa;
+        border-bottom: 2px solid #dee2e6;
+    }
+    
+    td {
+        vertical-align: middle;
+    }
+
+    .badge {
+        padding: 0.5em 0.75em;
+        font-weight: 500;
+        font-size: 0.85em;
+    }
+}
+
+canvas {
+    max-height: 300px;
+    width: 100% !important;
+}
+
+// Custom Badge Colors
+.badge {
+    &.bg-success {
+        background-color: #1cc88a !important;
+    }
+    
+    &.bg-warning {
+        background-color: #f6c23e !important;
+    }
+    
+    &.bg-danger {
+        background-color: #e74a3b !important;
+    }
+    
+    &.bg-info {
+        background-color: #36b9cc !important;
+    }
+    
+    &.bg-secondary {
+        background-color: #858796 !important;
+    }
+}
